@@ -20,4 +20,9 @@ public class UserController {
     public ApiResponse<List<UserResponseDTO>> getAllUsers() {
         return ApiResponse.success(userService.getAllUsers());
     }
+
+    @GetMapping("/{id}")
+    public ApiResponse<UserResponseDTO> getUserById(@org.springframework.web.bind.annotation.PathVariable Long id) {
+        return ApiResponse.success(userService.getUserById(id));
+    }
 }

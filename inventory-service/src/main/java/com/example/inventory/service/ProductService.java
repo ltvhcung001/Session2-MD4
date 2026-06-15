@@ -21,4 +21,10 @@ public class ProductService {
                 .map(productMapper::toResponseDTO)
                 .collect(Collectors.toList());
     }
+
+    public ProductResponseDTO getProductById(Long id) {
+        ProductEntity entity = productRepository.findById(id)
+                .orElseThrow(() -> new com.example.inventory.exception.ResourceNotFoundException("Product not found with id: " + id));
+        return productMapper.toResponseDTO(entity);
+    }
 }

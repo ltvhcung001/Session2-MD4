@@ -21,4 +21,10 @@ public class UserService {
                 .map(userMapper::toResponseDTO)
                 .collect(Collectors.toList());
     }
+
+    public UserResponseDTO getUserById(Long id) {
+        UserEntity entity = userRepository.findById(id)
+                .orElseThrow(() -> new com.example.user.exception.ResourceNotFoundException("User not found with id: " + id));
+        return userMapper.toResponseDTO(entity);
+    }
 }

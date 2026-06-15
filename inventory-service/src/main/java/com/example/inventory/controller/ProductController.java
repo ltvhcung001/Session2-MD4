@@ -20,4 +20,9 @@ public class ProductController {
     public ApiResponse<List<ProductResponseDTO>> getAllProducts() {
         return ApiResponse.success(productService.getAllProducts());
     }
+
+    @GetMapping("/{id}")
+    public ApiResponse<ProductResponseDTO> getProductById(@org.springframework.web.bind.annotation.PathVariable Long id) {
+        return ApiResponse.success(productService.getProductById(id));
+    }
 }
